@@ -1,0 +1,42 @@
+<main class="min-h-screen bg-gradient-to-br from-pink-100 via-purple-50 to-indigo-100 px-4 py-8">
+  <!-- Page title -->
+  <h1 class="text-center text-4xl font-extrabold mb-10 bg-clip-text bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-500 drop-shadow-sm">
+    ✨ Cute Comics ✨
+  </h1>
+  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
+    @for (comic of comics(); track comic.id) {
+      <div
+        class="card bg-white/80 backdrop-blur-sm shadow-xl hover:shadow-2xl hover:scale-105 transition-all duration-300 cursor-pointer rounded-2xl overflow-hidden border-2 border-pink-200 hover:border-purple-400"
+        (click)="openDialog(comic)"
+        (keydown.enter)="openDialog(comic)"
+        (keydown.space)="openDialog(comic); $event.preventDefault()"
+        tabindex="0"
+        role="button"
+        [attr.aria-label]="'Open ' + comic.title"
+      >
+        <figure class="px-4 pt-4">
+          <img
+            [ngSrc]="comic.image"
+            [width]="comic.width"
+            [height]="comic.height"
+            [alt]="comic.title"
+            class="rounded-xl w-full h-auto object-cover aspect-square"
+            loading="lazy"
+          />
+        </figure>
+        <div class="card-body items-center text-center p-4">
+          <h2 class="card-title text-lg font-bold text-purple-700">{{ comic.title }}</h2>
+          <div class="badge badge-accent gap-1 border-0 bg-gradient-to-r from-pink-400 to-purple-400 text-white text-xs">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd" />
+            </svg>
+            Cute!
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</main>
+@if (dialogOpen() && selectedComic()) {
+  <app-transparent-dialog [data]="selectedComic()!" (close)="closeDialog()" />
+}
