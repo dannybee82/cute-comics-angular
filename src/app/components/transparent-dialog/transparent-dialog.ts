@@ -8,7 +8,6 @@ import { NgOptimizedImage } from '@angular/common';
   styleUrl: './transparent-dialog.scss',
 })
 export class TransparentDialog {
-
   readonly data: InputSignal<Comic> = input.required<Comic>();
 
   close: OutputEmitterRef<boolean> = output<boolean>();
@@ -16,5 +15,4 @@ export class TransparentDialog {
   closeDialog(): void {
     this.close.emit(true);
   }
-
 }

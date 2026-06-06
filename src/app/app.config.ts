@@ -3,10 +3,10 @@ import { provideRouter } from '@angular/router';
 import { routes } from './app.routes';
 import { HttpEvent, HttpEventType, HttpHandlerFn, HttpRequest } from '@angular/common/http';
 import { finalize, Observable, tap } from 'rxjs';
-import { LoadingService } from './services/loading/loading.service';
+import { Loading } from './services/loading/loading';
 
 export function loadingInterceptor(req: HttpRequest<unknown>, next: HttpHandlerFn): Observable<HttpEvent<unknown>> {
-  const loadingService = inject(LoadingService);
+  const loadingService = inject(Loading);
   
   // Show loading spinner when request starts
   loadingService.isLoading.next(true);

@@ -1,13 +1,11 @@
-import { inject, Injectable } from '@angular/core';
+import { inject, Service } from '@angular/core';
 import { delay, map, Observable, of } from 'rxjs';
-import { LoadingService } from '../loading/loading.service';
+import { Loading } from '../loading/loading';
 
-@Injectable({
-  providedIn: 'root',
-})
-export class ComicsService {
+@Service()
+export class Comics {
 
-  private loadingService = inject(LoadingService);
+  private loadingService = inject(Loading);
 
   getAll(): Observable<Comic[]> {
     this.loadingService.isLoading.next(true);
@@ -73,6 +71,13 @@ export class ComicsService {
         title: 'Chibi Goth Adventures',
         image: '/cute-comics/comic-009.jpg',
         width: 525,
+        height: 800
+      },
+      {
+        id: 10,
+        title: 'The Angel and the Fluffy Seal',
+        image: '/cute-comics/comic-010.jpg',
+        width: 800,
         height: 800
       },
     ]).pipe(

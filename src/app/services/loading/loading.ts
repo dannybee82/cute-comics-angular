@@ -1,10 +1,8 @@
-import { Injectable } from '@angular/core';
+import { Service } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
 
-@Injectable({
-  providedIn: 'root',
-})
-export class LoadingService {
+@Service()
+export class Loading {
   
   isLoading: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(false);
 
