@@ -33,6 +33,12 @@ _ng s --o_
 
 ### **Changelog:**
 
+_October 2026_
+
+\- Upgraded packages.
+
+\- Added 2 new cute comics.
+
 _June 2026_
 
 \- Upgrade to _Angular 22_ and upgraded other packages.

@@ -80,6 +80,20 @@ export class Comics {
         width: 800,
         height: 800
       },
+      {
+        id: 11,
+        title: 'Mission: Cute Ice Army',
+        image: '/cute-comics/comic-011.jpeg',
+        width: 800,
+        height: 800
+      },
+      {
+        id: 12,
+        title: 'Camping with my Friend',
+        image: '/cute-comics/comic-012.jpg',
+        width: 534,
+        height: 800
+      },
     ]).pipe(
       delay(3000),
       map((data) => {
